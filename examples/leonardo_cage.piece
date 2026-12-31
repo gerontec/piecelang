@@ -1,0 +1,16 @@
+# After the ball bearing Leonardo da Vinci sketched in the 1490s (Codex Madrid I): a ring that keeps
+# eight balls apart so they do not rub on each other. The dimensions are ours, not Leonardo's.
+piece "Leonardo's ball cage" {
+  units mm
+  material brass
+  process milling
+  min_wall 3
+  let BALL = 33
+  let N = 8
+
+  cylinder id=ring diameter 200 height 20
+  chamfer  ring.all size 1.5
+  hole id=shaft on ring.top at center diameter 90 through
+  hole id=ball  on ring.top at center diameter BALL + 1 through pattern circle diameter 145 count N
+  hole id=peg   on ring.top at center diameter 6 through pattern circle diameter 180 count N start 180 / N
+}

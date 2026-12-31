@@ -1,0 +1,10 @@
+{
+  "source": "Cube 200 mm with two 18 mm cross holes",
+  "bbox": {"x": 200, "y": 200, "z": 200, "tolerance": 0.1, "source": "cube 200 mm"},
+  "solids": 1,
+  "boresTotal": 2,
+  "bores": [
+    {"diameter": 18, "axis": "z", "at": [0, 0], "through": true, "count": 1, "source": "two 18 mm cross holes"},
+    {"diameter": 18, "axis": "x", "at": [0, 100], "through": true, "count": 1, "source": "two 18 mm cross holes"}
+  ]
+}

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piecelang"
+description = "Machined parts as code: a small language that compiles to STEP, measures the result and says what is wrong."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["cadquery>=2.5"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+piecelang = "piecelang.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "piecelang.__version__" }
+
+[tool.setuptools.package-data]
+piecelang = ["*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

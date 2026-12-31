@@ -1,0 +1,11 @@
+# Mistakes on purpose: `piecelang lint examples/broken.piece` names each one.
+piece "What the checks catch" {
+  units mm
+  material steel
+  block id=b size 60x40x20
+  hole id=edge  on b.top at (27, 0) diameter 8 through
+  hole id=thin  on b.top at (0, 15.5) diameter 8 through
+  hole id=deep  on b.left at (-10, 0) diameter 4 through
+  hole id=cross on b.front at (-20, 0) diameter 6 through
+  pocket id=p   on b.top at (10, -8) size 14x10 depth 19.5
+}

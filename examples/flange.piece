@@ -1,0 +1,14 @@
+# Stepped flange with a bolt circle and a keyway-like slot pattern written with a loop.
+piece "Stepped flange" {
+  units mm
+  material stainless
+  process turning
+  cylinder id=disc diameter 160 height 18
+  cylinder id=hub diameter 80 height 40 on disc.top
+  chamfer hub.top size 2
+  hole id=bore on hub.top at center diameter 40 through
+  hole id=bolt on disc.top at center diameter 11 through countersink 20 angle 90 pattern circle diameter 125 count 8
+  for i in 0..3 {
+    hole id="jack{i}" on disc.top at (50 * cos(120 * i + 22.5), 50 * sin(120 * i + 22.5)) thread M8 through
+  }
+}

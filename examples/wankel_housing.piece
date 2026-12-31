@@ -1,0 +1,23 @@
+# Rotor housing of a Wankel engine. The chamber has the generating radius, eccentricity and width of Mazda's 13B
+# (R 105, e 15, b 80: 3 * sqrt(3) * e * R * b = 654 cm3 per chamber). Everything around it is simplified.
+piece "Wankel rotor housing" {
+  units mm
+  material aluminium
+  process milling
+  min_wall 2
+  let R = 105
+  let E = 15
+  let WIDTH = 80
+
+  block    id=body size 300 x 252 x WIDTH
+  fillet   body.vertical radius 90
+  trochoid id=chamber on body.top at center radius R eccentricity E through
+
+  # sixteen tension bolts follow the chamber
+  for i in 0..16 {
+    hole id="bolt{i}" on body.top at ((R + 17) * cos(22.5 * i) + E * cos(67.5 * i), (R + 17) * sin(22.5 * i) + E * sin(67.5 * i)) diameter 10 through
+  }
+  hole id=plug_leading  on body.back  at (-16, 0) diameter 12.5 depth 40
+  hole id=plug_trailing on body.back  at (16, 0)  diameter 12.5 depth 40
+  hole id=exhaust       on body.front at (-54, 0) diameter 26 depth 60
+}

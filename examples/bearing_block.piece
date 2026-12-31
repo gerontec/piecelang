@@ -1,0 +1,19 @@
+# Base plate with a boss, a bearing seat, four counterbored screw holes and an oil hole.
+piece "Bearing block" {
+  units mm
+  material aluminium
+  process milling
+  min_wall 3
+  let W = 120
+  let B = 35            # bearing seat
+
+  block    id=base size W x 80 x 15
+  fillet   base.vertical radius 10
+  cylinder id=boss diameter 60 height 35 on base.top at center
+  chamfer  boss.top size 1.5
+
+  hole   id=seat  on boss.top at center diameter 20 through counterbore B x 12
+  hole   id=screw on base.top at center diameter 9 through counterbore 15x8 pattern grid 2x2 spacing 96x56
+  hole   id=oil   on boss.front at (0, 0) thread M6 depth 25 crosses seat
+  slot   id=foot  on base.bottom at center size 60x10 depth 4
+}

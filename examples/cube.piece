@@ -1,0 +1,13 @@
+# The first piece: a 200 mm cube with two 18 mm holes that cross in its middle.
+piece "Cross-drilled cube" {
+  units mm
+  material steel
+  let A = 200
+  let D = 18
+
+  block id=cube size A x A x A
+  expect W_DEEP_HOLE reason "drilled from both sides"
+  hole id=h1 on cube.top at center diameter D through
+  expect W_DEEP_HOLE reason "drilled from both sides"
+  hole id=h2 on cube.right at center diameter D through crosses h1
+}

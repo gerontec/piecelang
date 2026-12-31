@@ -1,0 +1,18 @@
+# Air-cooled cylinder of a flat-twin (boxer) motorcycle engine: a sleeve with turned fins and four long studs.
+# A simplified teaching piece with our own dimensions, not a spare part.
+piece "Boxer cylinder" {
+  units mm
+  material aluminium
+  process turning
+  min_wall 4
+  let BORE = 94
+  let H = 110
+
+  cylinder id=sleeve diameter BORE + 14 height H
+  cylinder id=foot   diameter 150 height 10
+  for i in 0..10 {
+    cylinder id="fin{i}" diameter 160 height 3 at (0, 0, 17 + 9 * i)
+  }
+  hole id=bore on sleeve.top at center diameter BORE through
+  hole id=stud on foot.bottom at center diameter 11.5 through pattern circle diameter 128 count 4 start 45
+}

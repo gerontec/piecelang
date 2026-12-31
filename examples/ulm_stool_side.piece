@@ -1,0 +1,20 @@
+# Side board of a finger-jointed stool after the Ulmer Hocker (Max Bill and Hans Gugelot, 1954).
+# The board lies flat for the router; its upper edge is at the back. Dimensions are approximate, not a workshop drawing.
+piece "Ulm stool, side board" {
+  units mm
+  material spruce
+  process milling
+  min_wall 10
+  let W = 295           # depth of the stool
+  let H = 440           # height
+  let T = 20            # board thickness, also the finger length
+  let N = 11            # fingers and gaps along the edge, odd
+  let P = W / N
+
+  block id=board size W x H x T
+  for i in 0..(N - 1) / 2 {
+    expect W_SHARP_CORNER reason "corners are squared with a chisel"
+    pocket id="gap{i}" on board.top at (2 * i + 1.5) * P from left T / 2 from back size P x T through
+  }
+  hole id=rod on board.top at (0, -H / 2 + 60) diameter 24 through
+}

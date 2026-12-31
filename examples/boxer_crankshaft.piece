@@ -1,0 +1,26 @@
+# Crankshaft of a flat twin: two crank pins 180 degrees apart, so both pistons move outwards together.
+# A simplified teaching piece with our own dimensions, not a spare part.
+piece "Boxer crankshaft" {
+  units mm
+  material steel
+  process milling
+  min_wall 3
+  let STROKE = 72
+  let THROW = STROKE / 2
+
+  cylinder id=main1 diameter 60 height 40 axis x at (0, 0, 0)
+  block    id=web1  size 14x80x140 at (47, 0, -75)
+  cylinder id=pin1  diameter 48 height 28 axis x at (54, 0, THROW)
+  block    id=web2  size 16x70x130 at (90, 0, -65)
+  cylinder id=pin2  diameter 48 height 28 axis x at (98, 0, -THROW)
+  block    id=web3  size 14x80x140 at (133, 0, -65)
+  cylinder id=main2 diameter 60 height 40 axis x at (140, 0, 0)
+  cylinder id=drive diameter 100 height 14 axis x at (180, 0, 0)
+  chamfer  main1.bottom size 2
+  chamfer  drive.top size 1.5
+
+  hole id=oil1     on pin1.front at center diameter 6 through
+  hole id=oil2     on pin2.front at center diameter 6 through
+  hole id=flywheel on drive.right at center thread M10 depth 14 pattern circle diameter 80 count 5
+  hole id=pilot    on drive.right at center diameter 25 depth 20
+}
